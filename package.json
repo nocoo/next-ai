@@ -81,13 +81,13 @@
     "@biomejs/biome": "2.6.9",
     "@types/bun": "1.4.4",
     "@types/react": "19.3.0",
-    "@vitest/coverage-v8": "5.1.0",
+    "@vitest/coverage-v8": "5.1.2",
     "husky": "^9.0.0",
     "react": "19.3.1",
     "tailwindcss": "4.3.5",
     "tsup": "9.0.0",
     "typescript": "^5.7.3",
-    "vitest": "5.1.0"
+    "vitest": "5.1.2"
   },
   "keywords": [
     "ai",
