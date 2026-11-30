@@ -62,9 +62,9 @@
     }
   },
   "dependencies": {
-    "@ai-sdk/anthropic": "4.0.110",
-    "@ai-sdk/openai": "4.0.125",
-    "ai": "7.0.183"
+    "@ai-sdk/anthropic": "4.0.112",
+    "@ai-sdk/openai": "4.0.126",
+    "ai": "7.0.186"
   },
   "overrides": {
     "@ai-sdk/provider": "4.0.39",
@@ -74,7 +74,7 @@
     "nanoid": ">=3.3.18",
     "postcss": ">=8.5.23",
     "undici": ">=7.30.1",
-    "vite": "8.1.6",
+    "vite": "8.4.0",
     "zod": "^4.6.6"
   },
   "devDependencies": {
@@ -82,7 +82,7 @@
     "@types/bun": "1.4.5",
     "@types/react": "19.3.3",
     "@vitest/coverage-v8": "5.1.2",
-    "husky": "^9.0.0",
+    "husky": "^9.1.7",
     "react": "19.3.1",
     "tailwindcss": "4.3.5",
     "tsup": "9.0.0",
