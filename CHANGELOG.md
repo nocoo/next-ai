@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.4.8] - 2026-12-19
+
+### Changed
+
+- Migrate tooling to native Bun 1.5.0 (`bun build`, `bun test`, `bun check`, `bun lint`, `bun fmt`), replace Husky with `.githooks`, and remove Biome, Vitest, tsup, TypeScript, and lint-staged devDependencies and configs.
+- Add `bunfig.toml` and `types/server-only.d.ts`, update tests/examples for Bun 1.5 compatibility, and bump `nocoo/base-ci` pins to `v2026.28`.
+- Bump `examples/vite-app` to `vite@8.4.4` (`^8.4.2`) and `@vitejs/plugin-react@6.3.1` (`^6.3.1`).
+
 ## [0.4.7] - 2026-12-18
 
 ### Changed
