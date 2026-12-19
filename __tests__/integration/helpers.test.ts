@@ -1,4 +1,5 @@
-import { describe, expect, test } from "vitest";
+import { describe, expect, test } from "bun:test";
+
 import { aiChat, aiComplete } from "../../src/server/helpers";
 
 // 使用环境变量配置测试 API Key

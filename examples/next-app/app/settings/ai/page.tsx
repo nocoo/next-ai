@@ -2,6 +2,7 @@
 
 import { AiConfigProvider, AiSettingsPanel } from "@nocoo/next-ai/react";
 import { useState } from "react";
+
 import { aiAdapter } from "@/lib/ai-adapter";
 
 export default function AiSettingsPage() {

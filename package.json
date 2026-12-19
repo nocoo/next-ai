@@ -24,21 +24,24 @@
   "files": [
     "dist"
   ],
+  "packageManager": "bun@1.5.0",
   "engines": {
     "node": ">=22"
   },
   "scripts": {
-    "build": "tsup",
-    "dev": "tsup --watch",
-    "test": "vitest run",
-    "test:integration": "vitest run --config vitest.integration.config.ts",
-    "test:coverage": "vitest run --coverage",
-    "lint": "biome check --error-on-warnings .",
-    "lint:fix": "biome check . --write",
-    "typecheck": "tsc --noEmit",
+    "build": "rm -rf dist && bun build --library src/index.ts src/server.ts src/server-next.ts src/react.ts --outdir dist --sourcemap=linked",
+    "dev": "bun build --library src/index.ts src/server.ts src/server-next.ts src/react.ts --outdir dist --sourcemap=linked --watch",
+    "test": "bun test --preload ./__tests__/preload.ts __tests__/unit",
+    "test:integration": "bun test __tests__/integration",
+    "test:coverage": "bun test --preload ./__tests__/preload.ts __tests__/unit --coverage --coverage-reporter=text --coverage-reporter=lcov --coverage-dir=coverage",
+    "typecheck": "bun check --no-script",
+    "lint": "bun lint --no-script --max-warnings=0",
+    "lint:fix": "bun lint --no-script --fix",
+    "format": "bun fmt --check --no-script",
+    "format:write": "bun fmt --no-script",
+    "check": "bun fmt --check --no-script && bun lint --no-script --max-warnings=0 && bun check --no-script",
     "gate:security": "bun run scripts/gate-security.ts",
-    "prepublishOnly": "bun run build",
-    "prepare": "husky"
+    "prepublishOnly": "bun run build"
   },
   "peerDependencies": {
     "react": "^18.0.0 || ^19.0.0",
@@ -69,25 +72,13 @@
   "overrides": {
     "@ai-sdk/provider": "4.0.39",
     "@ai-sdk/provider-utils": "5.0.85",
-    "source-map-js": "^1.2.2",
-    "esbuild": ">=0.28.1",
-    "nanoid": ">=3.3.18",
-    "postcss": ">=8.5.23",
-    "undici": ">=7.30.1",
-    "vite": "8.4.0",
     "zod": "^4.6.6"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.11",
     "@types/bun": "1.4.5",
     "@types/react": "19.3.4",
-    "@vitest/coverage-v8": "5.1.2",
-    "husky": "^9.1.7",
     "react": "19.3.1",
-    "tailwindcss": "4.3.5",
-    "tsup": "9.0.0",
-    "typescript": "^5.7.3",
-    "vitest": "5.1.2"
+    "tailwindcss": "4.3.5"
   },
   "keywords": [
     "ai",
@@ -106,10 +97,5 @@
   "bugs": {
     "url": "https://github.com/nocoo/next-ai/issues"
   },
-  "homepage": "https://github.com/nocoo/next-ai#readme",
-  "lint-staged": {
-    "*.{ts,tsx,js,jsx,json}": [
-      "biome check --error-on-warnings --no-errors-on-unmatched"
-    ]
-  }
+  "homepage": "https://github.com/nocoo/next-ai#readme"
 }

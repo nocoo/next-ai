@@ -1,4 +1,5 @@
-import { describe, expect, test } from "vitest";
+import { describe, expect, test } from "bun:test";
+
 import type { AiConfig } from "../../src/core/types";
 import { createAiClient, createAiModel } from "../../src/server/client";
 

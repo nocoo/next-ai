@@ -1,5 +1,7 @@
 import { createAnthropic } from "@ai-sdk/anthropic";
 import { createOpenAI } from "@ai-sdk/openai";
+import type { LanguageModel } from "ai";
+
 import type { AiConfig } from "../core/types";
 
 /**
@@ -43,7 +45,7 @@ export function createAiClient(config: AiConfig) {
 }
 
 /** 创建 AI 模型实例（用于 Vercel AI SDK） */
-export function createAiModel(config: AiConfig) {
+export function createAiModel(config: AiConfig): LanguageModel {
   const client = createAiClient(config);
   return client(config.model);
 }

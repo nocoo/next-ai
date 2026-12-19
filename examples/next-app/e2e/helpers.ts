@@ -1,8 +1,8 @@
 import {
   type APIRequestContext,
-  test as base,
   expect,
   type Page,
+  test as base,
 } from "@playwright/test";
 
 export const test = base.extend<{

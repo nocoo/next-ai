@@ -1,0 +1,84 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+command -v git >/dev/null 2>&1 || {
+  echo "pre-commit: git is required" >&2
+  exit 1
+}
+command -v bun >/dev/null 2>&1 || {
+  echo "pre-commit: bun is required" >&2
+  exit 1
+}
+command -v gitleaks >/dev/null 2>&1 || {
+  echo "pre-commit: gitleaks is required" >&2
+  exit 1
+}
+
+repo="$(git rev-parse --show-toplevel)"
+cd "$repo"
+
+echo "Checking staged formatting and lint..."
+bun fmt --check --staged --no-script
+bun lint --staged --no-script --max-warnings=0
+
+echo "Scanning staged changes for secrets..."
+gitleaks git --staged --no-banner --redact
+
+snapshot=""
+cleanup() {
+  status=$?
+  trap - EXIT INT TERM HUP
+  if [ -n "$snapshot" ]; then
+    rm -rf "$snapshot" || :
+    snapshot=""
+  fi
+  exit "$status"
+}
+trap cleanup EXIT
+trap "exit 130" INT
+trap "exit 143" TERM
+trap "exit 129" HUP
+
+snapshot="$(mktemp -d "${TMPDIR:-/tmp}/next-ai-index-XXXXXX")"
+git checkout-index --all --force --prefix="$snapshot/"
+
+if [ ! -d "$repo/node_modules" ]; then
+  echo "pre-commit: node_modules is required" >&2
+  exit 1
+fi
+if [ ! -f "$snapshot/package.json" ] || [ ! -f "$snapshot/bun.lock" ]; then
+  echo "pre-commit: staged package.json and bun.lock are required" >&2
+  exit 1
+fi
+if ! cmp -s "$snapshot/package.json" "$repo/package.json" || ! cmp -s "$snapshot/bun.lock" "$repo/bun.lock"; then
+  echo "pre-commit: staged package.json/bun.lock must match the installed worktree copies" >&2
+  exit 1
+fi
+
+mkdir "$snapshot/node_modules"
+for entry in "$repo/node_modules"/*; do
+  [ -e "$entry" ] || continue
+  ln -s "$entry" "$snapshot/node_modules/${entry##*/}"
+done
+if [ -e "$repo/node_modules/.bin" ]; then
+  ln -s "$repo/node_modules/.bin" "$snapshot/node_modules/.bin"
+fi
+mkdir -p "$snapshot/.cache"
+unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_PREFIX
+unset GIT_OBJECT_DIRECTORY GIT_ALTERNATE_OBJECT_DIRECTORIES
+export XDG_CACHE_HOME="$snapshot/.cache"
+export XDG_STATE_HOME="$snapshot/.cache"
+if [ -d "$snapshot/node_modules/.bin" ]; then
+  PATH="$snapshot/node_modules/.bin:$PATH"
+fi
+
+echo "Running typecheck (index snapshot)..."
+bun check --no-script --cwd "$snapshot"
+
+echo "Running unit tests with coverage (index snapshot)..."
+cd "$snapshot"
+bun run test:coverage
+if [ ! -f coverage/lcov.info ]; then
+  echo "pre-commit: coverage/lcov.info missing" >&2
+  exit 1
+fi

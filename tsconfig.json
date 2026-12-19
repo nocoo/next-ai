@@ -20,6 +20,6 @@
     "jsx": "react-jsx",
     "types": ["bun"]
   },
-  "include": ["src/**/*"],
+  "include": ["src/**/*", "types/**/*.d.ts"],
   "exclude": ["node_modules", "dist", "__tests__"]
 }

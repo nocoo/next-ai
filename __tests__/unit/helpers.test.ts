@@ -1,5 +1,7 @@
+import { describe, expect, type Mock, test } from "bun:test";
+
 import { generateText } from "ai";
-import { describe, expect, type Mock, test } from "vitest";
+
 import {
   aiChat,
   aiComplete,

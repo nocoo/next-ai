@@ -1,14 +1,14 @@
 // Test setup - mock server-only and AI SDK modules before any tests run.
-import { vi } from "vitest";
+import { mock } from "bun:test";
 
 // `server-only` throws in non-Next.js environments; stub it out for tests.
-vi.mock("server-only", () => ({}));
+mock.module("server-only", () => ({}));
 
 // Mock AI SDK provider factories. Unit tests verify wiring without making
 // real network calls — actual API calls are exercised in integration tests.
-vi.mock("@ai-sdk/anthropic", () => ({
-  createAnthropic: vi.fn((opts: { baseURL: string; apiKey: string }) => {
-    const clientFn = vi.fn((model: string) => ({
+mock.module("@ai-sdk/anthropic", () => ({
+  createAnthropic: mock((opts: { baseURL: string; apiKey: string }) => {
+    const clientFn = mock((model: string) => ({
       type: "anthropic",
       model,
       ...opts,
@@ -17,9 +17,9 @@ vi.mock("@ai-sdk/anthropic", () => ({
   }),
 }));
 
-vi.mock("@ai-sdk/openai", () => ({
-  createOpenAI: vi.fn((opts: { baseURL: string; apiKey: string }) => {
-    const clientFn = vi.fn((model: string) => ({
+mock.module("@ai-sdk/openai", () => ({
+  createOpenAI: mock((opts: { baseURL: string; apiKey: string }) => {
+    const clientFn = mock((model: string) => ({
       type: "openai",
       model,
       ...opts,
@@ -28,12 +28,12 @@ vi.mock("@ai-sdk/openai", () => ({
   }),
 }));
 
-vi.mock("ai", () => ({
-  generateText: vi.fn(async () => ({
+mock.module("ai", () => ({
+  generateText: mock(async () => ({
     text: "mocked response",
     usage: { inputTokens: 10, outputTokens: 20, totalTokens: 30 },
   })),
-  streamText: vi.fn(() => ({
+  streamText: mock(() => ({
     textStream: new ReadableStream({
       start(controller) {
         controller.enqueue("streamed ");

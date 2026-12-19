@@ -1,0 +1,48 @@
+[fmt]
+useTabs = false
+tabWidth = 2
+printWidth = 80
+singleQuote = false
+semi = true
+sortImports = true
+ignorePatterns = [
+  "**/*.md",
+  "**/*.toml",
+  "**/*.yml",
+  "**/*.yaml",
+  "bun.lock",
+  ".github/workflows/**",
+  "dist/**",
+  "coverage/**",
+  "**/*.d.ts",
+  "**/.next/**",
+  "examples/**/.next/**",
+  "examples/**/test-results/**",
+  "examples/**/playwright-report/**",
+]
+
+[lint]
+maxWarnings = 0
+
+[lint.rules]
+"bun:test/no-focused-tests" = "error"
+"bun:test/no-disabled-tests" = "error"
+"typescript/no-explicit-any" = "error"
+"eslint/prefer-const" = "error"
+
+[test]
+coverageSkipTestFiles = true
+coverageReporter = ["text", "lcov"]
+coverageDir = "./coverage"
+coveragePathIgnorePatterns = [
+  "**/node_modules/**",
+  "**/*.d.ts",
+  "**/*.test.ts",
+  "__tests__/preload.ts",
+  "src/index.ts",
+  "src/server.ts",
+  "src/core/types.ts",
+  "src/server-next.ts",
+  "src/react.ts",
+  "src/react/**",
+]
