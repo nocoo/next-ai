@@ -46,6 +46,6 @@ export function createAiClient(config: AiConfig) {
 
 /** 创建 AI 模型实例（用于 Vercel AI SDK） */
 export function createAiModel(config: AiConfig): LanguageModel {
-  const client = createAiClient(config);
+  const client: (modelId: string) => LanguageModel = createAiClient(config);
   return client(config.model);
 }
