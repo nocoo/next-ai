@@ -65,7 +65,7 @@
     }
   },
   "dependencies": {
-    "@ai-sdk/anthropic": "4.0.112",
+    "@ai-sdk/anthropic": "4.0.128",
     "@ai-sdk/openai": "4.0.126",
     "ai": "7.1.19"
   },
